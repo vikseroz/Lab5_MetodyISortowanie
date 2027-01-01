@@ -12,6 +12,17 @@ class Program
         Console.WriteLine("Suma: " + ObliczSume(zlotoWTurach));
         Console.WriteLine("Średnia: " + ObliczSrednia(zlotoWTurach));
         Console.WriteLine("Maksimum: " + ZnajdzMaksimum(zlotoWTurach));
+
+        int[,] mapa =
+        {
+            { 5, 0, 12, 3 },
+            { 8, 15, 2, 0 },
+            { 4, 7, 20, 6 }
+        };
+
+        Console.WriteLine();
+        WypiszNaglowek("Mapa (3 x 4):");
+        WypiszDane(mapa);
     }
 
     static void WypiszNaglowek(string tekst)
@@ -63,5 +74,16 @@ class Program
                 maksimum = dane[i];
         }
         return maksimum;
+    }
+
+    static void WypiszDane(int[,] dane)
+    {
+        for (int i = 0; i < dane.GetLength(0); i++)
+        {
+            for (int j = 0; j < dane.GetLength(1); j++)
+                Console.Write($"{dane[i, j],4}");
+
+            Console.WriteLine();
+        }
     }
 }
