@@ -41,6 +41,24 @@ class Program
         SortowaniePrzezWybieranie(kopiaDoWyboru);
         Console.Write("Po sortowaniu: ");
         WypiszDane(kopiaDoWyboru);
+
+        int[,] dodatkowaMapa =
+        {
+            { 1, 2, 3, 4 },
+            { 5, 6, 7, 8 },
+            { 9, 10, 11, 12 }
+        };
+
+        Console.WriteLine();
+        WypiszNaglowek("Mapa po transpozycji (4 x 3):");
+        WypiszDane(Transponuj(mapa));
+
+        WypiszNaglowek("Mapa (3 x 4):");
+        WypiszDane(mapa);
+        WypiszNaglowek("Dodatkowa mapa (3 x 4):");
+        WypiszDane(dodatkowaMapa);
+        WypiszNaglowek("Suma macierzy (3 x 4):");
+        WypiszDane(DodajMacierze(mapa, dodatkowaMapa));
     }
 
     static void WypiszNaglowek(string tekst)
@@ -148,5 +166,36 @@ class Program
                 dane[indeksMin] = temp;
             }
         }
+    }
+
+    static int[,] Transponuj(int[,] dane)
+    {
+        int wiersze = dane.GetLength(0);
+        int kolumny = dane.GetLength(1);
+        int[,] wynik = new int[kolumny, wiersze];
+
+        for (int i = 0; i < wiersze; i++)
+        {
+            for (int j = 0; j < kolumny; j++)
+                wynik[j, i] = dane[i, j];
+        }
+        return wynik;
+    }
+
+    static int[,] DodajMacierze(int[,] a, int[,] b)
+    {
+        int wiersze = a.GetLength(0);
+        int kolumny = a.GetLength(1);
+
+        if (wiersze != b.GetLength(0) || kolumny != b.GetLength(1))
+            throw new ArgumentException("Macierze muszą mieć takie same wymiary.");
+
+        int[,] wynik = new int[wiersze, kolumny];
+        for (int i = 0; i < wiersze; i++)
+        {
+            for (int j = 0; j < kolumny; j++)
+                wynik[i, j] = a[i, j] + b[i, j];
+        }
+        return wynik;
     }
 }
