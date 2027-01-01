@@ -32,6 +32,15 @@ class Program
         SortowanieBabelkowe(kopiaBabelkowa);
         Console.Write("Po sortowaniu: ");
         WypiszDane(kopiaBabelkowa);
+
+        Console.WriteLine();
+        WypiszNaglowek("Sortowanie przez wybieranie:");
+        int[] kopiaDoWyboru = KopiujTablice(zlotoWTurach);
+        Console.Write("Przed sortowaniem: ");
+        WypiszDane(kopiaDoWyboru);
+        SortowaniePrzezWybieranie(kopiaDoWyboru);
+        Console.Write("Po sortowaniu: ");
+        WypiszDane(kopiaDoWyboru);
     }
 
     static void WypiszNaglowek(string tekst)
@@ -117,6 +126,26 @@ class Program
                     dane[j] = dane[j + 1];
                     dane[j + 1] = temp;
                 }
+            }
+        }
+    }
+
+    static void SortowaniePrzezWybieranie(int[] dane)
+    {
+        for (int i = 0; i < dane.Length - 1; i++)
+        {
+            int indeksMin = i;
+            for (int j = i + 1; j < dane.Length; j++)
+            {
+                if (dane[j] < dane[indeksMin])
+                    indeksMin = j;
+            }
+
+            if (indeksMin != i)
+            {
+                int temp = dane[i];
+                dane[i] = dane[indeksMin];
+                dane[indeksMin] = temp;
             }
         }
     }
