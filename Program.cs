@@ -23,6 +23,15 @@ class Program
         Console.WriteLine();
         WypiszNaglowek("Mapa (3 x 4):");
         WypiszDane(mapa);
+
+        Console.WriteLine();
+        WypiszNaglowek("Sortowanie bąbelkowe:");
+        int[] kopiaBabelkowa = KopiujTablice(zlotoWTurach);
+        Console.Write("Przed sortowaniem: ");
+        WypiszDane(kopiaBabelkowa);
+        SortowanieBabelkowe(kopiaBabelkowa);
+        Console.Write("Po sortowaniu: ");
+        WypiszDane(kopiaBabelkowa);
     }
 
     static void WypiszNaglowek(string tekst)
@@ -84,6 +93,31 @@ class Program
                 Console.Write($"{dane[i, j],4}");
 
             Console.WriteLine();
+        }
+    }
+
+    static int[] KopiujTablice(int[] dane)
+    {
+        int[] kopia = new int[dane.Length];
+        for (int i = 0; i < dane.Length; i++)
+            kopia[i] = dane[i];
+
+        return kopia;
+    }
+
+    static void SortowanieBabelkowe(int[] dane)
+    {
+        for (int i = 0; i < dane.Length - 1; i++)
+        {
+            for (int j = 0; j < dane.Length - 1 - i; j++)
+            {
+                if (dane[j] > dane[j + 1])
+                {
+                    int temp = dane[j];
+                    dane[j] = dane[j + 1];
+                    dane[j + 1] = temp;
+                }
+            }
         }
     }
 }
